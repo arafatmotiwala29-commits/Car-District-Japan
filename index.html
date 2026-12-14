@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car District Japan LLC | Japanese vehicle export</title>
+<meta name="description" content="Vehicle sourcing from Japan and export to the US and other markets.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050505;--coal:#1b1b1d;--white:#f5f5f3;--grey:#a9a9ad;--gold:#c6a15b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font:16px/1.7 Manrope,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 6%;border-bottom:1px solid var(--coal)}
+.logo{font:700 1.15rem 'Bodoni Moda',serif;color:var(--gold)}
+nav{display:flex;gap:20px;font-size:.9rem}
+section{padding:72px 6%;max-width:1200px;margin:auto}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);max-width:12ch;margin-bottom:24px}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}
+p{color:var(--grey);max-width:60ch}
+.hero{padding-top:110px;padding-bottom:110px}
+.route{height:1px;background:var(--gold);margin:40px 0 10px}
+.ends{display:flex;justify-content:space-between;color:var(--gold)}
+.btn{display:inline-block;margin-top:28px;padding:14px 28px;background:var(--gold);color:var(--black);border:0;font:600 1rem Manrope,sans-serif;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--coal);padding:28px}
+.card h3{margin-bottom:8px}
+.demo{color:var(--gold);font-size:.85rem}
+ol{padding-left:22px;max-width:60ch}
+li{margin-bottom:18px;color:var(--grey)}
+li b{color:var(--white)}
+form{display:grid;gap:14px;max-width:520px}
+input,select,textarea{width:100%;padding:13px;background:var(--coal);border:1px solid #38383b;color:var(--white);font:inherit}
+footer{border-top:1px solid var(--coal);padding:32px 6%;color:var(--grey);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">CAR DISTRICT JAPAN</a>
+  <nav><a href="#vehicles">Vehicles</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero">
+  <h1>From Japan’s roads to yours</h1>
+  <p>We source vehicles in Japan and export them to the United States and other markets.</p>
+  <div class="route"></div>
+  <div class="ends"><span>Japan</span><span>Your port</span></div>
+  <a class="btn" href="#contact">Request a vehicle</a>
+</section>
+
+<section id="vehicles">
+  <h2>Sample vehicles</h2>
+  <div class="grid" id="cars"></div>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="grid">
+    <div class="card"><h3>Sourcing</h3><p>Tell us the model, year and budget, and we search for it.</p></div>
+    <div class="card"><h3>Export</h3><p>Purchase, paperwork and shipping arranged from Japan.</p></div>
+    <div class="card"><h3>Import guidance</h3><p>Destination rules are checked per vehicle before you commit.</p></div>
+  </div>
+</section>
+
+<section id="process">
+  <h2>How an order works</h2>
+  <ol>
+    <li><b>Request.</b> Send us the vehicle you want.</li>
+    <li><b>Quote.</b> Review the options and the estimated total cost.</li>
+    <li><b>Purchase.</b> Approve a vehicle and we buy it.</li>
+    <li><b>Ship.</b> We arrange export from Japan.</li>
+    <li><b>Receive.</b> Clear customs and collect your vehicle.</li>
+  </ol>
+</section>
+
+<section id="contact">
+  <h2>Request a vehicle</h2>
+  <form id="form">
+    <input name="name" aria-label="Name" placeholder="Name" required>
+    <input name="car" aria-label="Vehicle wanted" placeholder="Vehicle wanted (make, model, year)" required>
+    <input name="country" aria-label="Destination country" placeholder="Destination country" required>
+    <textarea name="notes" aria-label="Budget and notes" placeholder="Budget and notes" rows="4"></textarea>
+    <button class="btn" type="submit">Open email draft</button>
+  </form>
+</section>
+
+<footer>© <span id="year"></span> Car District Japan LLC. <span id="info"></span></footer>
+
+<script>
+// EDIT YOUR DETAILS HERE
+const CONFIG = { email: "your-email@example.com", phone: "Your phone number", address: "Your business address" };
+// Replace these samples with real stock
+const CARS = [
+  { name: "Sports coupe", note: "Example listing: performance cars" },
+  { name: "Luxury sedan", note: "Example listing: executive cars" },
+  { name: "4x4 SUV", note: "Example listing: off-road and family" }
+];
+document.getElementById("cars").innerHTML = CARS.map(c =>
+  `<div class="card"><span class="demo">Demo, not for sale</span><h3>${c.name}</h3><p>${c.note}</p></div>`).join("");
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("info").textContent = `${CONFIG.email} | ${CONFIG.phone} | ${CONFIG.address}`;
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `Name: ${d.get("name")}\nVehicle: ${d.get("car")}\nDestination: ${d.get("country")}\nNotes: ${d.get("notes")}`;
+  location.href = `mailto:${CONFIG.email}?subject=Vehicle request&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
